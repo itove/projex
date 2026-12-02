@@ -7,8 +7,11 @@ namespace App\Tests\Service;
 use App\Entity\File;
 use App\Entity\Image;
 use App\Entity\Org;
+use App\Entity\PerformanceEvaluation;
 use App\Entity\PreliminaryDecision;
 use App\Entity\Project;
+use App\Entity\SettlementAudit;
+use App\Entity\SettlementReview;
 use App\Entity\User;
 use App\Repository\OrgRepository;
 use App\Service\OrgAccessService;
@@ -150,6 +153,14 @@ class OrgAccessServiceTest extends KernelTestCase
         $this->assertFalse($this->orgAccessService->canViewLifecycleAttachment($user, $parentImage));
         $this->assertTrue($this->orgAccessService->canViewLifecycleAttachment($user, $childFile));
         $this->assertTrue($this->orgAccessService->canViewLifecycleAttachment($user, $childImage));
+
+        $perfFile = (new File())->setPerformanceEvaluation((new PerformanceEvaluation())->setProject($childProject));
+        $auditFile = (new File())->setSettlementAudit((new SettlementAudit())->setProject($parentProject));
+        $reviewFile = (new File())->setSettlementReview((new SettlementReview())->setProject($childProject));
+
+        $this->assertTrue($this->orgAccessService->canViewLifecycleAttachment($user, $perfFile));
+        $this->assertFalse($this->orgAccessService->canViewLifecycleAttachment($user, $auditFile));
+        $this->assertTrue($this->orgAccessService->canViewLifecycleAttachment($user, $reviewFile));
     }
 
     public function testLifecycleAttachmentQueryBuilderIsOrgScoped(): void

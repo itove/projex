@@ -10,7 +10,8 @@ use Doctrine\Common\Collections\Collection;
  * Contract shared by all project lifecycle stage entities
  * (PreliminaryDecision, ProjectApproval, PlanningDesign,
  * ConstructionPreparation, ConstructionImplementation,
- * CompletionAcceptance, SettlementAccounts).
+ * CompletionAcceptance, SettlementAccounts,
+ * PerformanceEvaluation, SettlementAudit, SettlementReview).
  *
  * Lets consumers (ProjectDisplayService, ProjectNavigationService, ...)
  * work with any stage generically instead of relying on method_exists()

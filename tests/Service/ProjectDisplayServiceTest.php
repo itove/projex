@@ -8,11 +8,14 @@ use App\Entity\File;
 use App\Entity\CompletionAcceptance;
 use App\Entity\ConstructionImplementation;
 use App\Entity\ConstructionPreparation;
+use App\Entity\PerformanceEvaluation;
 use App\Entity\PlanningDesign;
 use App\Entity\PreliminaryDecision;
 use App\Entity\Project;
 use App\Entity\ProjectApproval;
 use App\Entity\SettlementAccounts;
+use App\Entity\SettlementAudit;
+use App\Entity\SettlementReview;
 use App\Service\Lifecycle\LifecycleStageAttachmentCatalog;
 use App\Service\Lifecycle\ProjectLifecycleStageRegistry;
 use App\Service\Lifecycle\StageAttachmentComplianceService;
@@ -170,8 +173,8 @@ class ProjectDisplayServiceTest extends TestCase
         $this->entitiesByClass[ConstructionPreparation::class] = new ConstructionPreparation();
         $this->entitiesByClass[ConstructionImplementation::class] = (new ConstructionImplementation())->setCurrentProgress(50);
 
-        // 5 of 7 stages reached (~71%) plus half credit for the 6th (~7%) = 78%
-        $this->assertSame(78, $this->displayService->getOverallProgressPercentage($this->project));
+        // 5 of 10 stages reached (50%) plus half credit for the stage (5%) = 55%
+        $this->assertSame(55, $this->displayService->getOverallProgressPercentage($this->project));
     }
 
     public function testOverallProgressReaches100WhenEveryStageStarted(): void
@@ -183,8 +186,11 @@ class ProjectDisplayServiceTest extends TestCase
         $this->entitiesByClass[ConstructionImplementation::class] = new ConstructionImplementation();
         $this->entitiesByClass[CompletionAcceptance::class] = new CompletionAcceptance();
         $this->entitiesByClass[SettlementAccounts::class] = new SettlementAccounts();
+        $this->entitiesByClass[PerformanceEvaluation::class] = new PerformanceEvaluation();
+        $this->entitiesByClass[SettlementAudit::class] = new SettlementAudit();
+        $this->entitiesByClass[SettlementReview::class] = new SettlementReview();
 
-        $this->assertSame(7, $this->displayService->getLifecycleStageNumber($this->project));
+        $this->assertSame(10, $this->displayService->getLifecycleStageNumber($this->project));
         $this->assertSame(100, $this->displayService->getOverallProgressPercentage($this->project));
     }
 

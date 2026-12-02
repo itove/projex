@@ -8,11 +8,14 @@ use App\Entity\CompletionAcceptance;
 use App\Entity\ConstructionImplementation;
 use App\Entity\ConstructionPreparation;
 use App\Entity\LifecycleStageInterface;
+use App\Entity\PerformanceEvaluation;
 use App\Entity\PlanningDesign;
 use App\Entity\PreliminaryDecision;
 use App\Entity\Project;
 use App\Entity\ProjectApproval;
 use App\Entity\SettlementAccounts;
+use App\Entity\SettlementAudit;
+use App\Entity\SettlementReview;
 use App\Enum\ProjectLifecycleStage;
 use Doctrine\ORM\EntityManagerInterface;
 
@@ -128,6 +131,45 @@ final class ProjectLifecycleStageRegistry
                 requirementsHint: '需上传竣工结算书、决算报告、审计报告等',
                 requiredAttachments: LifecycleStageAttachmentCatalog::forStage('settlement'),
                 infoAccessor: static fn (?LifecycleStageInterface $entity): ?string => null, // Simplified for now
+            ),
+            new LifecycleStageDefinition(
+                key: 'performance_evaluation',
+                name: '绩效评价流程',
+                progressLabel: '绩效评价中',
+                icon: 'fa-chart-bar',
+                route: 'admin_performance_evaluation',
+                entityClass: PerformanceEvaluation::class,
+                requirementsHint: '需上传绩效自评报告、绩效评价报告、指标表等',
+                requiredAttachments: LifecycleStageAttachmentCatalog::forStage('performance_evaluation'),
+                infoAccessor: static fn (?LifecycleStageInterface $entity): ?string => $entity instanceof PerformanceEvaluation
+                    ? ($entity->getEvaluationUnit() ?: ($entity->getEvaluationDate() !== null ? '已评价' : '评价中'))
+                    : null,
+            ),
+            new LifecycleStageDefinition(
+                key: 'settlement_audit',
+                name: '结算审计流程',
+                progressLabel: '结算审计中',
+                icon: 'fa-search-dollar',
+                route: 'admin_settlement_audit',
+                entityClass: SettlementAudit::class,
+                requirementsHint: '需上传结算送审资料、结算审计报告、定案表等',
+                requiredAttachments: LifecycleStageAttachmentCatalog::forStage('settlement_audit'),
+                infoAccessor: static fn (?LifecycleStageInterface $entity): ?string => $entity instanceof SettlementAudit
+                    ? ($entity->getAuditUnit() ?: ($entity->getAuditDate() !== null ? '已审计' : '审计中'))
+                    : null,
+            ),
+            new LifecycleStageDefinition(
+                key: 'settlement_review',
+                name: '结算复审流程',
+                progressLabel: '结算复审中',
+                icon: 'fa-balance-scale',
+                route: 'admin_settlement_review',
+                entityClass: SettlementReview::class,
+                requirementsHint: '需上传结算复审申请表、复审报告、定案表等',
+                requiredAttachments: LifecycleStageAttachmentCatalog::forStage('settlement_review'),
+                infoAccessor: static fn (?LifecycleStageInterface $entity): ?string => $entity instanceof SettlementReview
+                    ? ($entity->getReviewUnit() ?: ($entity->getReviewDate() !== null ? '已复审' : '复审中'))
+                    : null,
             ),
         ];
     }

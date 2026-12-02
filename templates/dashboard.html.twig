@@ -211,7 +211,7 @@
                     <div class="mb-0">各流程阶段项目分布</div>
                 </div>
                 <div class="card-body">
-                    <div class="row text-center">
+                    <div class="row row-cols-2 row-cols-md-5 g-3 text-center">
                         <div class="col">
                             <a href="{{ statisticsLinks.stages.preliminary }}" class="stage-distribution-link">
                                 <div class="mb-2">
@@ -273,6 +273,33 @@
                                 </div>
                                 <h6>竣工结算</h6>
                                 <p class="h4 text-dark mb-0">{{ statistics.byStage.settlement }}</p>
+                            </a>
+                        </div>
+                        <div class="col">
+                            <a href="{{ statisticsLinks.stages.performance_evaluation }}" class="stage-distribution-link">
+                                <div class="mb-2">
+                                    <i class="fas fa-chart-bar stage-icon text-primary"></i>
+                                </div>
+                                <h6>绩效评价</h6>
+                                <p class="h4 text-primary mb-0">{{ statistics.byStage.performance_evaluation }}</p>
+                            </a>
+                        </div>
+                        <div class="col">
+                            <a href="{{ statisticsLinks.stages.settlement_audit }}" class="stage-distribution-link">
+                                <div class="mb-2">
+                                    <i class="fas fa-search-dollar stage-icon text-info"></i>
+                                </div>
+                                <h6>结算审计</h6>
+                                <p class="h4 text-info mb-0">{{ statistics.byStage.settlement_audit }}</p>
+                            </a>
+                        </div>
+                        <div class="col">
+                            <a href="{{ statisticsLinks.stages.settlement_review }}" class="stage-distribution-link">
+                                <div class="mb-2">
+                                    <i class="fas fa-balance-scale stage-icon text-success"></i>
+                                </div>
+                                <h6>结算复审</h6>
+                                <p class="h4 text-success mb-0">{{ statistics.byStage.settlement_review }}</p>
                             </a>
                         </div>
                     </div>

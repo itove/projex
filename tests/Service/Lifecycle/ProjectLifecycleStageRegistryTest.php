@@ -23,7 +23,7 @@ class ProjectLifecycleStageRegistryTest extends TestCase
         $this->registry = new ProjectLifecycleStageRegistry($entityManager);
     }
 
-    public function testStagesAreOrderedFromPreliminaryToSettlement(): void
+    public function testStagesAreOrderedFromPreliminaryToSettlementReview(): void
     {
         $keys = array_map(static fn ($stage) => $stage->key, $this->registry->all());
 
@@ -35,12 +35,15 @@ class ProjectLifecycleStageRegistryTest extends TestCase
             'implementation',
             'acceptance',
             'settlement',
+            'performance_evaluation',
+            'settlement_audit',
+            'settlement_review',
         ], $keys);
     }
 
     public function testCountMatchesNumberOfDefinitions(): void
     {
-        $this->assertSame(7, $this->registry->count());
+        $this->assertSame(10, $this->registry->count());
         $this->assertCount($this->registry->count(), $this->registry->all());
     }
 
@@ -63,6 +66,9 @@ class ProjectLifecycleStageRegistryTest extends TestCase
     {
         $this->assertSame(0, $this->registry->indexOf('preliminary'));
         $this->assertSame(6, $this->registry->indexOf('settlement'));
+        $this->assertSame(7, $this->registry->indexOf('performance_evaluation'));
+        $this->assertSame(8, $this->registry->indexOf('settlement_audit'));
+        $this->assertSame(9, $this->registry->indexOf('settlement_review'));
         $this->assertNull($this->registry->indexOf('does_not_exist'));
     }
 
@@ -71,13 +77,22 @@ class ProjectLifecycleStageRegistryTest extends TestCase
         $preliminary = $this->registry->find('preliminary');
         $approval = $this->registry->find('approval');
         $settlement = $this->registry->find('settlement');
+        $performanceEvaluation = $this->registry->find('performance_evaluation');
+        $settlementAudit = $this->registry->find('settlement_audit');
+        $settlementReview = $this->registry->find('settlement_review');
 
         $this->assertNotNull($preliminary);
         $this->assertNotNull($approval);
         $this->assertNotNull($settlement);
+        $this->assertNotNull($performanceEvaluation);
+        $this->assertNotNull($settlementAudit);
+        $this->assertNotNull($settlementReview);
         $this->assertNull($this->registry->previous($preliminary));
         $this->assertSame('preliminary', $this->registry->previous($approval)?->key);
         $this->assertSame('acceptance', $this->registry->previous($settlement)?->key);
+        $this->assertSame('settlement', $this->registry->previous($performanceEvaluation)?->key);
+        $this->assertSame('performance_evaluation', $this->registry->previous($settlementAudit)?->key);
+        $this->assertSame('settlement_audit', $this->registry->previous($settlementReview)?->key);
     }
 
     public function testUnpersistedProjectHasNoStageEntitiesWithoutQuerying(): void

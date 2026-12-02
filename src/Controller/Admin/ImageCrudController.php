@@ -111,6 +111,21 @@ class ImageCrudController extends AbstractCrudController
             ->setRequired(false)
             ->setColumns(6);
 
+        yield AssociationField::new('performanceEvaluation', '所属绩效评价')
+            ->autocomplete()
+            ->setRequired(false)
+            ->setColumns(6);
+
+        yield AssociationField::new('settlementAudit', '所属结算审计')
+            ->autocomplete()
+            ->setRequired(false)
+            ->setColumns(6);
+
+        yield AssociationField::new('settlementReview', '所属结算复审')
+            ->autocomplete()
+            ->setRequired(false)
+            ->setColumns(6);
+
         yield ImageField::new('fileName', '预览')
             ->setBasePath('/uploads/images')
             ->hideOnForm()

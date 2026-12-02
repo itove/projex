@@ -22,7 +22,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGenerator;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Base for the seven lifecycle stage CRUD controllers. Adds a stage-scoped
+ * Base for the lifecycle stage CRUD controllers. Adds a stage-scoped
  * task list and attachment checklist to the detail page.
  */
 abstract class AbstractLifecycleStageCrudController extends AbstractOrgScopedLifecycleCrudController

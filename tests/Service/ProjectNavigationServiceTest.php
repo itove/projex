@@ -62,6 +62,9 @@ class ProjectNavigationServiceTest extends KernelTestCase
         $this->assertStringContainsString('status=cancelled', $links['cancelled']);
         $this->assertStringContainsString('currentStage=1', $links['stages']['preliminary']);
         $this->assertStringContainsString('currentStage=7', $links['stages']['settlement']);
+        $this->assertStringContainsString('currentStage=8', $links['stages']['performance_evaluation']);
+        $this->assertStringContainsString('currentStage=9', $links['stages']['settlement_audit']);
+        $this->assertStringContainsString('currentStage=10', $links['stages']['settlement_review']);
     }
 
     public function testStageUrlReturnsDetailRouteWhenEntityExists(): void

@@ -23,6 +23,9 @@ use Vich\UploaderBundle\Mapping\Attribute as Vich;
 #[ORM\Index(columns: ['construction_implementation_id'], name: 'idx_file_construction_implementation')]
 #[ORM\Index(columns: ['completion_acceptance_id'], name: 'idx_file_completion_acceptance')]
 #[ORM\Index(columns: ['settlement_accounts_id'], name: 'idx_file_settlement_accounts')]
+#[ORM\Index(columns: ['performance_evaluation_id'], name: 'idx_file_performance_evaluation')]
+#[ORM\Index(columns: ['settlement_audit_id'], name: 'idx_file_settlement_audit')]
+#[ORM\Index(columns: ['settlement_review_id'], name: 'idx_file_settlement_review')]
 #[ORM\HasLifecycleCallbacks]
 #[Vich\Uploadable]
 class File
@@ -59,6 +62,18 @@ class File
     #[ORM\ManyToOne(targetEntity: SettlementAccounts::class, inversedBy: 'files')]
     #[ORM\JoinColumn(nullable: true, onDelete: 'CASCADE')]
     private ?SettlementAccounts $settlementAccounts = null;
+
+    #[ORM\ManyToOne(targetEntity: PerformanceEvaluation::class, inversedBy: 'files')]
+    #[ORM\JoinColumn(nullable: true, onDelete: 'CASCADE')]
+    private ?PerformanceEvaluation $performanceEvaluation = null;
+
+    #[ORM\ManyToOne(targetEntity: SettlementAudit::class, inversedBy: 'files')]
+    #[ORM\JoinColumn(nullable: true, onDelete: 'CASCADE')]
+    private ?SettlementAudit $settlementAudit = null;
+
+    #[ORM\ManyToOne(targetEntity: SettlementReview::class, inversedBy: 'files')]
+    #[ORM\JoinColumn(nullable: true, onDelete: 'CASCADE')]
+    private ?SettlementReview $settlementReview = null;
 
     #[Vich\UploadableField(mapping: 'project_files', fileNameProperty: 'fileName', size: 'fileSize', mimeType: 'mimeType', originalName: 'originalName')]
     private ?SymfonyFile $file = null;
@@ -295,6 +310,39 @@ class File
     public function setSettlementAccounts(?SettlementAccounts $settlementAccounts): self
     {
         $this->settlementAccounts = $settlementAccounts;
+        return $this;
+    }
+
+    public function getPerformanceEvaluation(): ?PerformanceEvaluation
+    {
+        return $this->performanceEvaluation;
+    }
+
+    public function setPerformanceEvaluation(?PerformanceEvaluation $performanceEvaluation): self
+    {
+        $this->performanceEvaluation = $performanceEvaluation;
+        return $this;
+    }
+
+    public function getSettlementAudit(): ?SettlementAudit
+    {
+        return $this->settlementAudit;
+    }
+
+    public function setSettlementAudit(?SettlementAudit $settlementAudit): self
+    {
+        $this->settlementAudit = $settlementAudit;
+        return $this;
+    }
+
+    public function getSettlementReview(): ?SettlementReview
+    {
+        return $this->settlementReview;
+    }
+
+    public function setSettlementReview(?SettlementReview $settlementReview): self
+    {
+        $this->settlementReview = $settlementReview;
         return $this;
     }
 

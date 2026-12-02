@@ -15,6 +15,9 @@ class ProjectLifecycleStageTest extends TestCase
     {
         $this->assertSame(ProjectLifecycleStage::Preliminary, ProjectLifecycleStage::tryFromKey('preliminary'));
         $this->assertSame(ProjectLifecycleStage::Settlement, ProjectLifecycleStage::tryFromKey('settlement'));
+        $this->assertSame(ProjectLifecycleStage::PerformanceEvaluation, ProjectLifecycleStage::tryFromKey('performance_evaluation'));
+        $this->assertSame(ProjectLifecycleStage::SettlementAudit, ProjectLifecycleStage::tryFromKey('settlement_audit'));
+        $this->assertSame(ProjectLifecycleStage::SettlementReview, ProjectLifecycleStage::tryFromKey('settlement_review'));
     }
 
     public function testTryFromKeyReturnsNullForUnknownOrEmptyKeys(): void

@@ -19,6 +19,9 @@ final class LifecycleStageAttachmentCatalog
     'implementation',
     'acceptance',
     'settlement',
+    'performance_evaluation',
+    'settlement_audit',
+    'settlement_review',
   ];
 
   /** @var array<string, string> */
@@ -30,6 +33,9 @@ final class LifecycleStageAttachmentCatalog
     'implementation' => '施工实施',
     'acceptance' => '竣工验收',
     'settlement' => '结算',
+    'performance_evaluation' => '绩效评价',
+    'settlement_audit' => '结算审计',
+    'settlement_review' => '结算复审',
   ];
 
     /**
@@ -45,6 +51,9 @@ final class LifecycleStageAttachmentCatalog
             'implementation' => self::implementation(),
             'acceptance' => self::acceptance(),
             'settlement' => self::settlement(),
+            'performance_evaluation' => self::performanceEvaluation(),
+            'settlement_audit' => self::settlementAudit(),
+            'settlement_review' => self::settlementReview(),
             default => [],
         };
     }
@@ -225,6 +234,45 @@ final class LifecycleStageAttachmentCatalog
             new LifecycleStageAttachmentRequirement('audit_report', '审计报告', required: false),
             new LifecycleStageAttachmentRequirement('payment_voucher', '资金拨付凭证', required: false, allowedExtensions: ['jpg', 'png', 'pdf'], maxSizeMb: 30),
             new LifecycleStageAttachmentRequirement('settlement_supplement', '其他补充文档', required: false),
+        ];
+    }
+
+    /**
+     * @return list<LifecycleStageAttachmentRequirement>
+     */
+    private static function performanceEvaluation(): array
+    {
+        return [
+            new LifecycleStageAttachmentRequirement('performance_self_evaluation', '绩效自评报告'),
+            new LifecycleStageAttachmentRequirement('performance_evaluation_report', '绩效评价报告'),
+            new LifecycleStageAttachmentRequirement('performance_evaluation_indicators', '绩效评价指标表', allowedExtensions: ['pdf', 'doc', 'docx', 'xls', 'xlsx'], maxSizeMb: 30),
+            new LifecycleStageAttachmentRequirement('performance_evaluation_supplement', '其他补充文档', required: false),
+        ];
+    }
+
+    /**
+     * @return list<LifecycleStageAttachmentRequirement>
+     */
+    private static function settlementAudit(): array
+    {
+        return [
+            new LifecycleStageAttachmentRequirement('settlement_audit_submission', '结算送审资料', allowedExtensions: ['pdf', 'doc', 'docx', 'xls', 'xlsx']),
+            new LifecycleStageAttachmentRequirement('settlement_audit_formal_report', '结算审计报告'),
+            new LifecycleStageAttachmentRequirement('settlement_audit_confirmation', '结算审计定案表', allowedExtensions: ['jpg', 'png', 'pdf', 'xls', 'xlsx'], maxSizeMb: 30),
+            new LifecycleStageAttachmentRequirement('settlement_audit_supplement', '其他补充文档', required: false),
+        ];
+    }
+
+    /**
+     * @return list<LifecycleStageAttachmentRequirement>
+     */
+    private static function settlementReview(): array
+    {
+        return [
+            new LifecycleStageAttachmentRequirement('settlement_review_application', '结算复审申请表', maxSizeMb: 20),
+            new LifecycleStageAttachmentRequirement('settlement_review_report', '结算复审报告'),
+            new LifecycleStageAttachmentRequirement('settlement_review_confirmation', '结算复审定案表', allowedExtensions: ['jpg', 'png', 'pdf', 'xls', 'xlsx'], maxSizeMb: 30),
+            new LifecycleStageAttachmentRequirement('settlement_review_supplement', '其他补充文档', required: false),
         ];
     }
 }

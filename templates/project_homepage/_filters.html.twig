@@ -19,6 +19,9 @@
                     <option value="implementation_in_progress" {% if filters.stage == 'implementation_in_progress' %}selected{% endif %}>施工实施中</option>
                     <option value="acceptance_in_progress" {% if filters.stage == 'acceptance_in_progress' %}selected{% endif %}>竣工验收中</option>
                     <option value="settlement_in_progress" {% if filters.stage == 'settlement_in_progress' %}selected{% endif %}>竣工结算中</option>
+                    <option value="performance_evaluation_in_progress" {% if filters.stage == 'performance_evaluation_in_progress' %}selected{% endif %}>绩效评价中</option>
+                    <option value="settlement_audit_in_progress" {% if filters.stage == 'settlement_audit_in_progress' %}selected{% endif %}>结算审计中</option>
+                    <option value="settlement_review_in_progress" {% if filters.stage == 'settlement_review_in_progress' %}selected{% endif %}>结算复审中</option>
                     <option value="closed" {% if filters.stage == 'closed' %}selected{% endif %}>已闭环</option>
                     <option value="terminated" {% if filters.stage == 'terminated' %}selected{% endif %}>已终止</option>
                 </select>

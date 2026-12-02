@@ -20,6 +20,9 @@ enum ProjectLifecycleStage: string
     case Implementation = 'implementation';
     case Acceptance = 'acceptance';
     case Settlement = 'settlement';
+    case PerformanceEvaluation = 'performance_evaluation';
+    case SettlementAudit = 'settlement_audit';
+    case SettlementReview = 'settlement_review';
 
     public function label(): string
     {
@@ -31,6 +34,9 @@ enum ProjectLifecycleStage: string
             self::Implementation => '施工实施流程',
             self::Acceptance => '竣工验收流程',
             self::Settlement => '竣工结算流程',
+            self::PerformanceEvaluation => '绩效评价流程',
+            self::SettlementAudit => '结算审计流程',
+            self::SettlementReview => '结算复审流程',
         };
     }
 

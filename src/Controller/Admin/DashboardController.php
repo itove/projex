@@ -93,6 +93,9 @@ class DashboardController extends AbstractDashboardController
         yield MenuItem::linkTo(ConstructionImplementationCrudController::class, '施工实施流程', 'fa fa-cogs');
         yield MenuItem::linkTo(CompletionAcceptanceCrudController::class, '竣工验收流程', 'fa fa-check-circle');
         yield MenuItem::linkTo(SettlementAccountsCrudController::class, '结算流程', 'fa fa-file-invoice-dollar');
+        yield MenuItem::linkTo(PerformanceEvaluationCrudController::class, '绩效评价流程', 'fa fa-chart-bar');
+        yield MenuItem::linkTo(SettlementAuditCrudController::class, '结算审计流程', 'fa fa-search-dollar');
+        yield MenuItem::linkTo(SettlementReviewCrudController::class, '结算复审流程', 'fa fa-balance-scale');
         yield MenuItem::section('基础数据');
         yield MenuItem::linkTo(ProjectTypeCrudController::class, '项目类型', 'fa fa-tags');
         yield MenuItem::linkTo(ProjectSubtypeCrudController::class, '项目子类型', 'fa fa-tag');

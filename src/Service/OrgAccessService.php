@@ -142,6 +142,9 @@ class OrgAccessService
             'constructionImplementation',
             'completionAcceptance',
             'settlementAccounts',
+            'performanceEvaluation',
+            'settlementAudit',
+            'settlementReview',
         ];
 
         $orgPredicates = [];
@@ -184,6 +187,9 @@ class OrgAccessService
             'getConstructionImplementation',
             'getCompletionAcceptance',
             'getSettlementAccounts',
+            'getPerformanceEvaluation',
+            'getSettlementAudit',
+            'getSettlementReview',
         ];
 
         foreach ($stageGetters as $getter) {
