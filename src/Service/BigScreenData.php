@@ -51,7 +51,7 @@ final class BigScreenData
         foreach ($stageDefinitions as $def) {
             $stageBuckets[$def->key] = [
                 'key' => $def->key,
-                'label' => $def->label,
+                'label' => $def->name,
                 'count' => 0,
                 'budgetYuan' => 0.0,
             ];
@@ -61,7 +61,7 @@ final class BigScreenData
         foreach (FundingSource::cases() as $fs) {
             $fundingBuckets[$fs->value] = [
                 'key' => $fs->value,
-                'label' => $fs->getLabel(),
+                'label' => $fs->label(),
                 'count' => 0,
                 'budgetYuan' => 0.0,
             ];
@@ -71,7 +71,7 @@ final class BigScreenData
         foreach (ProjectNature::cases() as $pn) {
             $natureBuckets[$pn->value] = [
                 'key' => $pn->value,
-                'label' => $pn->getLabel(),
+                'label' => $pn->label(),
                 'count' => 0,
                 'budgetYuan' => 0.0,
             ];
@@ -134,7 +134,10 @@ final class BigScreenData
                 $reportOverdueCount++;
             }
 
-            $overdueTaskCount += $this->taskRepository->countOverdueByProject($project);
+            $projectId = $project->getId();
+            if ($projectId !== null) {
+                $overdueTaskCount += $this->taskRepository->countOverdueByProject($projectId);
+            }
 
             $recentReports = $this->progressReportRepository->findRecentByProject($project, 1);
             $latestTag = 'normal';
