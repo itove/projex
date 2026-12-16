@@ -10,6 +10,7 @@ use App\Enum\FundingSource;
 use App\Enum\ProjectNature;
 use App\Enum\ProjectProgressReportStatus;
 use App\Enum\ProjectStatus;
+use App\Enum\ProjectTaskStatus;
 use App\Repository\ProjectProgressReportRepository;
 use App\Repository\ProjectRepository;
 use App\Repository\ProjectTaskRepository;
@@ -31,6 +32,8 @@ final class BigScreenData
         $projects = $this->projectRepository->createQueryBuilder('p')
             ->leftJoin('p.org', 'o')
             ->addSelect('o')
+            ->leftJoin('p.projectType', 'pt')
+            ->addSelect('pt')
             ->orderBy('p.budget', 'DESC')
             ->getQuery()
             ->getResult();
@@ -84,6 +87,8 @@ final class BigScreenData
         ];
 
         $orgBuckets = [];
+        $typeBuckets = [];
+        $overdueProjects = [];
         $featured = [];
 
         foreach ($projects as $project) {
@@ -128,7 +133,24 @@ final class BigScreenData
             $isOverdue = $project->isOverdue();
             if ($isOverdue) {
                 $overdueProjectCount++;
+                $overdueProjects[] = [
+                    'id' => $project->getId(),
+                    'projectNumber' => (string) ($project->getProjectNumber() ?? ''),
+                    'projectName' => (string) $project->getProjectName(),
+                    'orgName' => (string) ($project->getOrg()?->getName() ?? ''),
+                    'currentStageLabel' => $this->displayService->getCurrentStageLabel($project),
+                    'overdueDays' => $project->getOverdueDays(),
+                    'overallProgress' => $overallProgress,
+                    'leaderName' => (string) ($project->getLeaderName() ?? ''),
+                ];
             }
+
+            $ptypeName = (string) ($project->getProjectType()?->getName() ?? '未分类');
+            if (!isset($typeBuckets[$ptypeName])) {
+                $typeBuckets[$ptypeName] = ['name' => $ptypeName, 'count' => 0, 'budgetYuan' => 0.0];
+            }
+            $typeBuckets[$ptypeName]['count']++;
+            $typeBuckets[$ptypeName]['budgetYuan'] += $budgetYuan;
 
             if ($this->displayService->isProgressReportOverdue($project)) {
                 $reportOverdueCount++;
@@ -203,6 +225,36 @@ final class BigScreenData
             'budgetWan' => round($o['budgetYuan'] / 10000.0, 2),
         ], array_values($orgBuckets));
         usort($organizations, static fn (array $a, array $b): int => $b['budgetWan'] <=> $a['budgetWan']);
+        usort($overdueProjects, static fn (array $a, array $b): int => $b['overdueDays'] <=> $a['overdueDays']);
+
+        $byProjectType = array_map(static fn (array $t): array => [
+            'name' => $t['name'],
+            'count' => $t['count'],
+            'budgetWan' => round($t['budgetYuan'] / 10000.0, 2),
+        ], array_values($typeBuckets));
+        usort($byProjectType, static fn (array $a, array $b): int => $b['budgetWan'] <=> $a['budgetWan']);
+
+        $taskStatusRows = $this->taskRepository->createQueryBuilder('t')
+            ->select('t.status AS st, COUNT(t.id) AS cnt')
+            ->groupBy('t.status')
+            ->getQuery()
+            ->getArrayResult();
+        $taskCounts = ['pending' => 0, 'in_progress' => 0, 'done' => 0, 'cancelled' => 0];
+        foreach ($taskStatusRows as $tr) {
+            $stVal = $tr['st'] instanceof ProjectTaskStatus ? $tr['st']->value : (string) $tr['st'];
+            if (isset($taskCounts[$stVal])) {
+                $taskCounts[$stVal] = (int) $tr['cnt'];
+            }
+        }
+        $taskTotal = $taskCounts['pending'] + $taskCounts['in_progress'] + $taskCounts['done'];
+        $taskSummary = [
+            'total' => $taskTotal,
+            'pending' => $taskCounts['pending'],
+            'inProgress' => $taskCounts['in_progress'],
+            'done' => $taskCounts['done'],
+            'overdue' => $overdueTaskCount,
+            'completionRate' => $taskTotal > 0 ? round(($taskCounts['done'] / $taskTotal) * 100, 1) : 0.0,
+        ];
 
         $alerts = array_values(array_filter([
             ['code' => 'overdue_projects', 'level' => 'high', 'label' => '项目计划工期逾期', 'count' => $overdueProjectCount, 'unit' => '个'],
@@ -248,7 +300,10 @@ final class BigScreenData
                     'budgetWan' => round($n['budgetYuan'] / 10000.0, 2),
                 ], array_values($natureBuckets)),
                 'byReportStatus' => array_values($reportStatusCounts),
+                'byProjectType' => array_slice($byProjectType, 0, 8),
             ],
+            'taskSummary' => $taskSummary,
+            'overdueProjects' => array_slice($overdueProjects, 0, 8),
             'trends' => [],
             'organizations' => array_slice($organizations, 0, 20),
             'alerts' => $alerts,
